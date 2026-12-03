@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\title{Pegis's Number: A Fast-Growing Combinatorial Function Based on\\
+Scattered-Subsequence Avoidance and Hyper-Resonance Recursion}
+\author{Author name to be supplied}
+\date{\today}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript records a proposed finite-word construction called the Pegis
+function and a proposed recursive operator built from it. The definition is
+motivated by bad sequences under the scattered-subsequence (subword) ordering.
+A central preliminary issue must be resolved before numerical or growth claims
+can be asserted: under the convention that finite words include the empty word,
+the supplied specification gives $\operatorname{Pegis}(1)\geq 2$ and
+$\operatorname{Pegis}(2)\geq 4$, contradicting the proposed values
+$1$ and $3$. Consequently, this document treats the definition as a research
+proposal and does not claim those proposed exact values, a comparison with
+Graham's number, or an ordinal classification.
+\end{abstract}
+
+\section{Introduction}
+The purpose of this note is to formalize a length-bounded bad-sequence
+construction over a finite alphabet. The relevant ordering is the scattered
+subsequence ordering, also called the subword ordering. Higman's lemma states
+that finite words over a well-quasi-ordered alphabet are well-quasi-ordered
+under this relation. In particular, there is no infinite sequence
+$w_1,w_2,\ldots$ in which no earlier word is a scattered subsequence of a
+later word.
+
+This fact supplies a finiteness argument for the proposed length-bounded
+search tree. It does not, by itself, give numerical values, an ordinal
+classification, or a comparison with named large numbers. Those require
+separate proofs.
+
+\section{Definitions}
+For a positive integer $n$, let
+\[
+  \Sigma_n=\{1,2,\ldots,n\}
+\]
+be an alphabet of $n$ distinct symbols. A finite word over $\Sigma_n$ is a
+finite sequence of symbols from $\Sigma_n$. Unless explicitly stated
+otherwise, this manuscript follows the standard convention that the empty
+word $\varepsilon$ is included.
+
+For words $u=u_1\cdots u_r$ and $v=v_1\cdots v_s$, write
+$u\preceq v$ if $u$ is a scattered subsequence of $v$: there are indices
+$1\leq i_1<\cdots<i_r\leq s$ such that $u_j=v_{i_j}$ for every $j$.
+The empty word is a scattered subsequence of every word.
+
+\begin{definition}[Proposed Pegis function]
+A sequence of words $w_1,\ldots,w_k$ over $\Sigma_n$ is admissible if
+\[
+ |w_i|\leq i \quad (1\leq i\leq k)
+\]
+and
+\[
+ w_i\not\preceq w_j \quad\text{whenever }1\leq i<j\leq k.
+\]
+If the maximum admissible length exists, denote it by
+$\operatorname{Pegis}(n)$.
+\end{definition}
+
+\begin{theorem}[Finiteness]
+For every fixed finite alphabet $\Sigma_n$, the maximum admissible length
+in the preceding definition is finite.
+\end{theorem}
+\begin{proof}
+Consider the rooted tree whose nodes at depth $k$ are admissible sequences
+$w_1,\ldots,w_k$, with an edge corresponding to appending one word.
+At depth $i$, there are only finitely many words over $\Sigma_n$ of length
+at most $i$, so every node has finitely many children. If the tree had nodes
+at arbitrarily large depths, König's lemma would give an infinite branch.
+That branch would be an infinite sequence with no earlier word a scattered
+subsequence of a later word, contradicting Higman's lemma for the finite
+alphabet (with equality as the underlying well-quasi-order).
+Therefore the tree has bounded depth, and the maximum admissible length is
+finite.
+\end{proof}
+
+\section{A necessary correction to the proposed small values}
+The supplied project blueprint proposes
+$\operatorname{Pegis}(1)=1$ and $\operatorname{Pegis}(2)=3$.
+Those values do not follow from the definition above when the empty word is
+allowed.
+
+For $n=1$, the sequence $(1,\varepsilon)$ is admissible: the word $1$ is
+not a subsequence of $\varepsilon$. Thus
+$\operatorname{Pegis}(1)\geq 2$.
+
+For $n=2$, the sequence $(1,22,2,\varepsilon)$ is admissible:
+\begin{itemize}[nosep]
+  \item $|1|=1$, $|22|=2$, $|2|=1\leq 3$, and $|\varepsilon|=0\leq 4$;
+  \item $1\not\preceq 22$, $1\not\preceq 2$, and $1\not\preceq\varepsilon$;
+  \item $22\not\preceq 2$ and $22\not\preceq\varepsilon$;
+  \item $2\not\preceq\varepsilon$.
+\end{itemize}
+Hence $\operatorname{Pegis}(2)\geq 4$. This contradicts the proposed value
+$3$.
+
+If the intention was to exclude the empty word, that convention must be
+written into the definition and all claimed values must be recomputed.
+Changing this convention changes the function.
+
+\section{Proposed hyper-resonance operator}
+The project blueprint proposes an operator $\diamond_m$. The following
+transcription preserves its intended recursion, but the notation
+$\operatorname{Pegis}^{\,b}(a)$ must be explicitly confirmed as iteration
+(composition) rather than exponentiation:
+\[
+ a\diamond_1 b := \operatorname{Pegis}^{\,b}(a),
+\]
+where $\operatorname{Pegis}^{\,b}$ would mean $b$ repeated applications of
+the function $x\mapsto\operatorname{Pegis}(x)$, starting at $a$.
+For $m>1$, the proposed clauses are
+\[
+ a\diamond_m 1 := a\diamond_{m-1}a,
+\]
+and, for $b>1$,
+\[
+ a\diamond_m b := a\diamond_{m-1}
+                 \bigl(a\diamond_m(b-1)\bigr).
+\]
+A complete formal definition must specify the domains, codomains, base cases,
+and evaluation order, and must establish that every recursive call is defined.
+
+\section{Proposed final number}
+The blueprint sets
+\[
+ S=\operatorname{Pegis}(4),\qquad L=\operatorname{Pegis}(5),
+\]
+and proposes
+\[
+ P_1=S\diamond_S S,\qquad
+ P_k=P_{k-1}\diamond_{P_{k-1}}P_{k-1}.
+\]
+Its final line appears to intend a term of the form $P_L$, but the source
+notation is ambiguous. The final index must be confirmed before this
+construction defines a unique integer.
+
+\section{Growth analysis and comparison}
+No fast-growing-hierarchy classification is claimed here. Such a result
+requires a precise hierarchy convention, a proved upper and lower bound, and
+a proof connecting the length function for this controlled bad-sequence
+tree to the chosen hierarchy. Likewise, no comparison with Graham's number
+is asserted. A comparison of two named integers requires a rigorous
+inequality, not merely a statement that one construction is recursive or
+large.
+
+\section{Conclusion and open problems}
+The finiteness theorem is established under the stated standard convention.
+The numerical claims and the final-number notation in the supplied blueprint
+need correction or clarification before a complete paper can be written.
+The next mathematical tasks are:
+\begin{enumerate}
+  \item Decide whether the empty word belongs to the allowed words.
+  \item Recompute exact small values under the final convention.
+  \item Give an unambiguous, well-founded definition of $\diamond_m$.
+  \item Resolve the intended final index for $\mathfrak P$.
+  \item Prove explicit hierarchy bounds before making large-number comparisons.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Higman}
+G. Higman, ``Ordering by divisibility in abstract algebras,''
+\emph{Proceedings of the London Mathematical Society}, 3(2), 1952,
+pp. 326--336.
+\end{thebibliography}
+\end{document}
